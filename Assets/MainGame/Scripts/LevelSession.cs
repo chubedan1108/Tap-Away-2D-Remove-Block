@@ -67,7 +67,6 @@ public class LevelSession : MonoBehaviour
                     Debug.Log("Van di chuyen duoc");
                     return true;
                 }
-            
         }
        //Khong con block nao di chuyen duoc
         return false;
