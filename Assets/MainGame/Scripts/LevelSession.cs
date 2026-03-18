@@ -63,10 +63,11 @@ public class LevelSession : MonoBehaviour
         foreach (var block in remainBlockList)
         {
             if (block.HasPath())
-            {
-                Debug.Log("Van di chuyen duoc");
-                return true;
-            }
+                {
+                    Debug.Log("Van di chuyen duoc");
+                    return true;
+                }
+            
         }
        //Khong con block nao di chuyen duoc
         return false;

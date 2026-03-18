@@ -28,13 +28,9 @@ public class Block : MonoBehaviour
     private void Awake()
     {
         escapeVector = GetEscapeVector();
+        col = GetComponent<BoxCollider2D>();
     }
     
-    private void Start()
-    {
-        col = GetComponent<BoxCollider2D>();
-      
-    }
     private Vector2 GetEscapeVector()
     {
         switch (escapeDirection)
@@ -144,7 +140,14 @@ public class Block : MonoBehaviour
         Debug.DrawRay(transform.position, escapeVector * 100f,
                       hit ? Color.red : Color.green, 1f);
         col.enabled = true;
-        if(hit.collider.GetComponent<Saw>() != null) { return true; }
+        
+        if(hit.collider != null)
+        {
+            if(hit.collider.GetComponent<Saw>() != null)
+            {
+                return true;
+            }
+        }
         return hit.collider == null || hit.distance > (col.bounds.size.x - 0.2f);
     }
     
